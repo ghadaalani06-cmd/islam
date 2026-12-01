@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Islam: Creation, Quran, Prophets & History | الإسلام</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf6ec;--surface:#fffdf7;--text:#1d2b27;--muted:#5c6b66;--accent:#0f6b54;--gold:#b8892b;--line:#e4dcc6;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a17;--surface:#15251f;--text:#ece6d4;--muted:#a3b3ad;--accent:#4fc3a1;--gold:#e0b45a;--line:#27403a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1a17;--surface:#15251f;--text:#ece6d4;--muted:#a3b3ad;--accent:#4fc3a1;--gold:#e0b45a;--line:#27403a;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.7}
+html[lang="ar"] body{font-family:Amiri,"Noto Naskh Arabic",serif;font-size:1.15rem;line-height:1.95}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;line-height:1.2;margin:0 0 .5em}
+html[lang="ar"] h1,html[lang="ar"] h2,html[lang="ar"] h3{font-family:Amiri,serif}
+header{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+nav{max-width:1000px;margin:auto;display:flex;align-items:center;gap:14px;padding:10px 16px;overflow-x:auto}
+nav a{color:var(--text);text-decoration:none;white-space:nowrap;font-size:.92rem}
+nav a:hover{color:var(--accent)}
+nav .sp{flex:1}
+button{font:inherit;cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:var(--bg);border-radius:20px;padding:5px 16px}
+button.alt{background:transparent;color:var(--accent);padding:5px 11px}
+.hero{text-align:center;padding:72px 20px 56px;background:radial-gradient(circle at 50% 0,color-mix(in srgb,var(--gold) 22%,transparent),transparent 65%)}
+.hero .bis{font-family:Amiri,serif;font-size:2rem;color:var(--gold);direction:rtl}
+.hero h1{font-size:clamp(2.2rem,6vw,3.8rem);margin-top:10px}
+.hero p{max-width:620px;margin:0 auto;color:var(--muted)}
+section{max-width:1000px;margin:auto;padding:52px 20px}
+h2{font-size:2.1rem;color:var(--accent);border-bottom:2px solid var(--gold);display:inline-block;padding-bottom:4px}
+.lead{color:var(--muted);max-width:720px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-top:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h3{color:var(--accent);font-size:1.35rem}
+.card p{margin:0;font-size:.95rem}
+.ref{display:block;margin-top:10px;color:var(--gold);font-size:.82rem}
+.tl{border-inline-start:3px solid var(--gold);margin-top:22px;padding-inline-start:20px}
+.tl div{margin-bottom:20px;position:relative}
+.tl div::before{content:"";position:absolute;inset-inline-start:-29px;top:9px;width:13px;height:13px;border-radius:50%;background:var(--accent)}
+.tl b{color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.chip{background:var(--surface);border:1px solid var(--line);border-radius:30px;padding:6px 16px;font-size:.95rem}
+.chip small{color:var(--muted)}
+.chip.last{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 15%,var(--surface))}
+.note{background:var(--surface);border-inline-start:4px solid var(--gold);padding:14px 18px;margin-top:22px;border-radius:8px;color:var(--muted);font-size:.93rem}
+footer{text-align:center;padding:36px 20px calc(36px + env(safe-area-inset-bottom,0px));color:var(--muted);border-top:1px solid var(--line);font-size:.9rem}
+.frm label{display:block;margin-bottom:10px;font-size:.9rem}.frm input,.frm textarea{width:100%;font:inherit;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px}.frm textarea{min-height:90px}video{width:100%;max-width:720px;border-radius:12px;margin-top:10px;background:#000}.vl{color:var(--accent);font-weight:600}
+</style>
+</head>
+<body>
+<header><nav id="nav"></nav></header>
+<div class="hero">
+  <div class="bis">بسم الله الرحمن الرحيم</div>
+  <h1 id="t-title"></h1>
+  <p id="t-sub"></p>
+</div>
+<main id="main"></main>
+<footer id="foot"></footer>
+<script>
+var T={
+en:{title:"Islam: Creation, Revelation & History",sub:"A journey through the Quran’s account of creation, the prophets and their stories, and the history of the Muslim world.",
+nav:["Creation","The Quran","Prophets","Stories","History"],ids:["creation","quran","prophets","stories","history"],
+h:["The Story of Creation","Understanding the Quran","The Prophets in the Quran","Stories from the Quran","History of Islam"],
+creation_lead:"According to the Quran, everything began with God (Allah), the One Creator, who brought the universe into being and designed it with purpose.",
+creation:[["The Heavens and the Earth","God created the heavens and the earth in six days (periods), and nothing exists without His will.","Quran 7:54, 32:4"],
+["The Angels","Angels were created from light. They obey God and carry out His commands, including recording deeds and delivering revelation.","Quran 21:19–20"],
+["Adam: The First Human","God created Adam from clay, breathed His spirit into him, and taught him the names of things. The angels honored Adam.","Quran 2:30–34, 15:28–29"],
+["The Test of Iblis","Iblis (Satan), a jinn, refused to honor Adam out of pride and was cast out. He vowed to mislead people, yet has no power over sincere believers.","Quran 7:11–18"],
+["Adam and Hawwa (Eve)","Adam and his wife lived in Paradise and were told to avoid one tree. They erred, repented, and God forgave them. Islam teaches no inherited sin.","Quran 2:35–37, 7:19–23"],
+["Life as a Purpose","Humans were created to worship God and act as stewards on earth. Life is a test, and every soul will return to God.","Quran 51:56, 2:30, 67:2"]],
+quran_lead:"The Quran is the final revelation in Islam: the word of God revealed to the Prophet Muhammad ﷺ through the angel Jibril (Gabriel) over about 23 years, in Arabic.",
+quran:[["Revelation","It began in 610 CE in the Cave of Hira with the command “Read” (Iqra), and continued in Mecca and Medina until shortly before the Prophet’s death.","Quran 96:1–5"],
+["Structure","114 chapters (surahs) of varying length, divided into 30 equal parts (juz’). Surah al-Fatiha opens it and An-Nas closes it.","Quran 1"],
+["Meccan & Medinan","Meccan surahs focus on faith, God’s oneness, the afterlife and moral character. Medinan surahs address community, law and society.","—"],
+["Preservation","Companions memorized and wrote down the verses during the Prophet’s life. The text was gathered under Abu Bakr and standardized under Uthman.","Quran 15:9"],
+["Main Themes","Tawhid (oneness of God), prophethood, the Day of Judgment, justice, mercy, worship, family, and care for the poor and creation.","—"],
+["Tafsir (Interpretation)","Scholars explain the Quran using the Quran itself, the Prophet’s Sunnah, the Arabic language and the context of revelation. Famous works include al-Tabari, Ibn Kathir and al-Qurtubi.","—"]],
+prophets_lead:"Muslims believe God sent prophets to every people with the same core message: worship God alone. The Quran names 25 of them. Peace be upon them all.",
+last:"Muhammad ﷺ, the final prophet.",
+stories_lead:"The Quran tells stories not as entertainment, but to teach lessons about faith, patience, justice and trust in God.",
+stories:[["Nuh (Noah) and the Ark","For centuries Nuh called his people to God. Most refused, and a great flood came. Those who believed boarded the ark and were saved.","Surah Nuh (71), Hud 11:25–48"],
+["Ibrahim (Abraham)","He rejected idol worship and was thrown into fire, which God made cool and safe. He and his son Ismail later raised the Kaaba. His test of sacrifice is remembered at Eid al-Adha.","Al-Anbiya 21:51–70, As-Saffat 37:99–111"],
+["Yusuf (Joseph)","Betrayed by his brothers, sold, and imprisoned unjustly, Yusuf stayed patient and later became a trusted leader who forgave his family. Called “the best of stories”.","Surah Yusuf (12)"],
+["Musa (Moses) and Pharaoh","Musa confronted the tyrant Pharaoh and led the Children of Israel out of Egypt. God parted the sea for them and drowned their pursuers.","Taha 20, Al-Qasas 28, Ash-Shu’ara 26"],
+["Yunus (Jonah) and the Whale","Yunus left his people in frustration and was swallowed by a whale. In the darkness he called on God and was rescued.","Al-Anbiya 21:87–88, As-Saffat 37:139–148"],
+["Maryam (Mary) and Isa (Jesus)","Maryam, honored as one of the most righteous women, gave birth to Isa miraculously. Isa is a mighty prophet and messenger who called people to worship God.","Surah Maryam (19), Al-Imran 3:35–59"],
+["The People of the Cave","Young believers fled persecution, took refuge in a cave, and slept for many years by God’s will. A sign of resurrection and God’s protection.","Al-Kahf 18:9–26"],
+["Sulayman (Solomon)","A prophet-king granted wisdom, who could understand birds and ants and was humble despite his power.","An-Naml 27:15–44"]],
+hist_lead:"From a small community in Arabia to a civilization spanning three continents.",
+hist:[["c. 570 CE","Birth of Muhammad ﷺ in Mecca."],
+["610","First revelation in the Cave of Hira; the Prophet begins calling people to God."],
+["622","The Hijra: migration from Mecca to Medina. The Islamic calendar begins here."],
+["630","Peaceful return to Mecca and cleansing of the Kaaba."],
+["632","Death of the Prophet ﷺ. Abu Bakr becomes the first caliph."],
+["632–661","The Rightly Guided Caliphs: Abu Bakr, Umar, Uthman and Ali. The Quran is compiled and the state expands."],
+["661–750","Umayyad Caliphate based in Damascus. Islam reaches Spain (711) and Central Asia."],
+["750–1258","Abbasid Caliphate based in Baghdad. The golden age of science, medicine, mathematics and the House of Wisdom."],
+["711–1492","Muslim Andalusia (Spain): centers like Cordoba and Granada flourished in learning and architecture."],
+["1299–1922","The Ottoman Empire, centered in Istanbul, becomes a major world power."],
+["Today","Islam is followed by nearly two billion people worldwide."]],
+note:"This site offers a general introduction. For deeper study, consult the Quran and qualified scholars.",
+foot:"Peace be upon all the prophets. · © Islam Explained"},
+ar:{title:"الإسلام: الخلق والوحي والتاريخ",sub:"رحلة مع ما جاء في القرآن عن الخلق، والأنبياء وقصصهم، وتاريخ الأمة الإسلامية.",
+nav:["الخلق","القرآن","الأنبياء","القصص","التاريخ"],
+h:["قصة الخلق","فهم القرآن الكريم","الأنبياء في القرآن","قصص من القرآن","تاريخ الإسلام"],
+creation_lead:"بحسب القرآن، كان كل شيء من الله، الخالق الواحد، الذي أوجد الكون وأحكمه لغاية وحكمة.",
+creation:[["السماوات والأرض","خلق الله السماوات والأرض في ستة أيام (أطوار)، ولا يحدث شيء إلا بإذنه.","الأعراف ٥٤، السجدة ٤"],
+["الملائكة","خُلقت الملائكة من نور، يطيعون الله وينفذون أمره، ومنهم من يكتب الأعمال ومنهم من ينزل بالوحي.","الأنبياء ١٩–٢٠"],
+["آدم أبو البشر","خلق الله آدم من طين ونفخ فيه من روحه وعلّمه الأسماء كلها، وأمر الملائكة بالسجود له تكريماً.","البقرة ٣٠–٣٤، الحجر ٢٨–٢٩"],
+["امتحان إبليس","أبى إبليس، وهو من الجن، السجود لآدم كِبراً فطُرد، وتوعّد بإغواء الناس، ولا سلطان له على عباد الله المخلصين.","الأعراف ١١–١٨"],
+["آدم وحواء","سكن آدم وزوجه الجنة ونُهيا عن شجرة واحدة، فأخطآ ثم تابا فتاب الله عليهما. والإسلام لا يعرف الخطيئة الموروثة.","البقرة ٣٥–٣٧، الأعراف ١٩–٢٣"],
+["الغاية من الحياة","خُلق الإنسان لعبادة الله وعمارة الأرض، والحياة اختبار، وكل نفس راجعة إلى ربها.","الذاريات ٥٦، البقرة ٣٠، الملك ٢"]],
+quran_lead:"القرآن الكريم كلام الله المنزّل على النبي محمد ﷺ بواسطة جبريل عليه السلام، بلسان عربي مبين، على مدى نحو ثلاثٍ وعشرين سنة.",
+quran:[["نزول الوحي","بدأ سنة ٦١٠م في غار حراء بقوله تعالى «اقرأ»، واستمر في مكة والمدينة إلى قبيل وفاة النبي ﷺ.","العلق ١–٥"],
+["البناء","١١٤ سورة متفاوتة الطول، مقسمة إلى ٣٠ جزءاً. تبدأ بالفاتحة وتنتهي بسورة الناس.","الفاتحة"],
+["المكي والمدني","السور المكية تعنى بالإيمان والتوحيد والآخرة والأخلاق، والمدنية تعنى بالمجتمع والتشريع.","—"],
+["حفظ القرآن","حفظه الصحابة وكتبوه في حياة النبي ﷺ، وجُمع في عهد أبي بكر، وتوحدت نسخه في عهد عثمان رضي الله عنهما.","الحجر ٩"],
+["المحاور الكبرى","التوحيد، والنبوة، واليوم الآخر، والعدل، والرحمة، والعبادة، والأسرة، ورعاية الفقراء والبيئة.","—"],
+["التفسير","يفسر العلماء القرآن بالقرآن، ثم بالسنة النبوية، ثم بلغة العرب وأسباب النزول. ومن أشهر التفاسير: الطبري وابن كثير والقرطبي.","—"]],
+prophets_lead:"يؤمن المسلمون أن الله أرسل الرسل إلى كل أمة بالرسالة نفسها: عبادة الله وحده. وقد ذكر القرآن خمسة وعشرين نبياً بأسمائهم، عليهم جميعاً الصلاة والسلام.",
+last:"محمد ﷺ، خاتم الأنبياء.",
+stories_lead:"لا يقص القرآن القصص للتسلية، بل للعبرة في الإيمان والصبر والعدل والتوكل على الله.",
+stories:[["نوح والسفينة","دعا نوح قومه قروناً فأعرض أكثرهم، فجاء الطوفان، ونجا من ركب السفينة من المؤمنين.","سورة نوح، هود ٢٥–٤٨"],
+["إبراهيم عليه السلام","حطّم الأصنام وأُلقي في النار فجعلها الله برداً وسلاماً. ورفع مع ابنه إسماعيل قواعد الكعبة، ويُذكر ابتلاء الذبح في عيد الأضحى.","الأنبياء ٥١–٧٠، الصافات ٩٩–١١١"],
+["يوسف عليه السلام","كاد له إخوته وبيع وسُجن ظلماً، فصبر حتى صار عزيزاً، وعفا عن إخوته. سماها القرآن «أحسن القصص».","سورة يوسف"],
+["موسى وفرعون","واجه موسى الطاغية فرعون وأخرج بني إسرائيل من مصر، فشق الله لهم البحر وأغرق عدوهم.","طه، القصص، الشعراء"],
+["يونس والحوت","غادر يونس قومه مغاضباً فالتقمه الحوت، فنادى في الظلمات «لا إله إلا أنت سبحانك» فنجّاه الله.","الأنبياء ٨٧–٨٨، الصافات ١٣٩–١٤٨"],
+["مريم وعيسى عليهما السلام","اصطفى الله مريم وطهّرها، وولدت عيسى بمعجزة. وعيسى نبي ورسول كريم دعا إلى عبادة الله وحده.","سورة مريم، آل عمران ٣٥–٥٩"],
+["أصحاب الكهف","فتية آمنوا ففروا بدينهم إلى كهف فناموا سنين بأمر الله، آية على البعث وحفظ الله لأوليائه.","الكهف ٩–٢٦"],
+["سليمان عليه السلام","نبي وملك آتاه الله الحكمة وعلّمه منطق الطير، وبقي متواضعاً شاكراً رغم ملكه العظيم.","النمل ١٥–٤٤"]],
+hist_lead:"من جماعة صغيرة في جزيرة العرب إلى حضارة امتدت عبر ثلاث قارات.",
+hist:[["نحو ٥٧٠م","مولد النبي محمد ﷺ في مكة المكرمة."],
+["٦١٠م","نزول الوحي في غار حراء وبداية الدعوة."],
+["٦٢٢م","الهجرة من مكة إلى المدينة، وبها يبدأ التقويم الهجري."],
+["٦٣٠م","فتح مكة وتطهير الكعبة."],
+["٦٣٢م","وفاة النبي ﷺ وتولي أبي بكر الخلافة."],
+["٦٣٢–٦٦١م","الخلفاء الراشدون: أبو بكر وعمر وعثمان وعلي، وفيها جمع المصحف واتساع الدولة."],
+["٦٦١–٧٥٠م","الدولة الأموية وعاصمتها دمشق، ووصل الإسلام إلى الأندلس (٧١١م) وآسيا الوسطى."],
+["٧٥٠–١٢٥٨م","الدولة العباسية وعاصمتها بغداد، وعصر ازدهار العلوم والطب والرياضيات وبيت الحكمة."],
+["٧١١–١٤٩٢م","الأندلس: ازدهرت قرطبة وغرناطة بالعلم والعمارة."],
+["١٢٩٩–١٩٢٢م","الدولة العثمانية وعاصمتها إسطنبول، من أكبر قوى العالم."],
+["اليوم","يتبع الإسلام قرابة ملياري إنسان حول العالم."]],
+note:"هذا الموقع مدخل عام. وللتوسع ارجع إلى القرآن الكريم وأهل العلم الموثوقين.",
+foot:"عليهم جميعاً الصلاة والسلام · © الإسلام ميسّراً"}};
+var P=[["Adam","آدم"],["Idris","إدريس"],["Nuh","نوح"],["Hud","هود"],["Salih","صالح"],["Ibrahim","إبراهيم"],["Lut","لوط"],["Ismail","إسماعيل"],["Ishaq","إسحاق"],["Yaqub","يعقوب"],["Yusuf","يوسف"],["Ayyub","أيوب"],["Shu’ayb","شعيب"],["Musa","موسى"],["Harun","هارون"],["Dhul-Kifl","ذو الكفل"],["Dawud","داود"],["Sulayman","سليمان"],["Ilyas","إلياس"],["Al-Yasa’","اليسع"],["Yunus","يونس"],["Zakariya","زكريا"],["Yahya","يحيى"],["Isa","عيسى"]];
+var lang="en";
+try{var s=localStorage.getItem("lang");if(s==="ar"||s==="en")lang=s}catch(e){}
+function cards(a){return '<div class="grid">'+a.map(function(c){return '<div class="card"><h3>'+c[0]+'</h3><p>'+c[1]+'</p>'+(c[2]&&c[2]!=="—"?'<span class="ref">'+c[2]+'</span>':'')+'</div>'}).join("")+'</div>'}
+function render(){
+  var t=T[lang],ids=T.en.ids;
+  document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+  document.getElementById("nav").innerHTML=t.nav.map(function(n,i){return '<a href="#'+ids[i]+'">'+n+'</a>'}).join("")+'<span class="sp"></span><button class="alt" id="th">◐</button><button id="lg">'+(lang==="en"?"العربية":"English")+'</button>';
+  document.getElementById("t-title").textContent=t.title;
+  document.getElementById("t-sub").textContent=t.sub;
+  var chips=P.map(function(p,i){return '<span class="chip">'+(lang==="en"?p[0]:p[1])+' <small>'+(lang==="en"?p[1]:p[0])+'</small></span>'}).join("")+'<span class="chip last">'+t.last+'</span>';
+  var tl='<div class="tl">'+t.hist.map(function(h){return '<div><b>'+h[0]+'</b><br>'+h[1]+'</div>'}).join("")+'</div>';
+  document.getElementById("main").innerHTML=
+   '<section id="creation"><h2>'+t.h[0]+'</h2><p class="lead">'+t.creation_lead+'</p>'+cards(t.creation)+'</section>'+
+   '<section id="quran"><h2>'+t.h[1]+'</h2><p class="lead">'+t.quran_lead+'</p>'+cards(t.quran)+'</section>'+
+   '<section id="prophets"><h2>'+t.h[2]+'</h2><p class="lead">'+t.prophets_lead+'</p><div class="chips">'+chips+'</div></section>'+
+   '<section id="stories"><h2>'+t.h[3]+'</h2><p class="lead">'+t.stories_lead+'</p>'+cards(t.stories)+'</section>'+
+   '<section id="history"><h2>'+t.h[4]+'</h2><p class="lead">'+t.hist_lead+'</p>'+tl+'<div class="note">'+t.note+'</div></section><div id="custom"></div>';
+  document.getElementById("foot").textContent=t.foot;renderCustom();
+  document.getElementById("lg").onclick=function(){lang=lang==="en"?"ar":"en";try{localStorage.setItem("lang",lang)}catch(e){}render()};
+  document.getElementById("th").onclick=function(){var r=document.documentElement,d=r.getAttribute("data-theme");var dark=d?d==="dark":matchMedia("(prefers-color-scheme: dark)").matches;r.setAttribute("data-theme",dark?"light":"dark")};
+}
+var custom=[],DB=null,AS=null,ADMIN=false;
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function okUrl(u){return typeof u==="string"&&(/^https:\/\//.test(u)||/^\/_blob\//.test(u))}
+var C={en:{add:"+ Add section",edit:"Edit",del:"Delete",save:"Save",cancel:"Cancel",tEn:"Title (English)",tAr:"Title (Arabic)",bEn:"Text (English)",bAr:"Text (Arabic)",vid:"Video link (https://…, e.g. YouTube)",up:"Or upload a video file",watch:"Watch video",busy:"Uploading…",ask:"Delete this section?"},
+ar:{add:"+ إضافة قسم",edit:"تعديل",del:"حذف",save:"حفظ",cancel:"إلغاء",tEn:"العنوان (إنجليزي)",tAr:"العنوان (عربي)",bEn:"النص (إنجليزي)",bAr:"النص (عربي)",vid:"رابط الفيديو (https://… مثل يوتيوب)",up:"أو ارفع ملف فيديو",watch:"شاهد الفيديو",busy:"جارٍ الرفع…",ask:"حذف هذا القسم؟"}};
+function renderCustom(){
+ var el=$("custom");if(!el)return;var c=C[lang];
+ var h=custom.map(function(s){
+  var ti=lang==="ar"?(s.title_ar||s.title_en):(s.title_en||s.title_ar),bo=lang==="ar"?(s.body_ar||s.body_en):(s.body_en||s.body_ar),v="";
+  if(okUrl(s.video))v=s.vtype==="file"?'<video controls preload="metadata" src="'+esc(s.video)+'"></video>':'<p><a class="vl" href="'+esc(s.video)+'" target="_blank" rel="noopener noreferrer">▶ '+c.watch+' ↗</a></p>';
+  return '<section><h2>'+esc(ti)+'</h2>'+String(bo||"").split(/\n+/).filter(Boolean).map(function(p){return '<p>'+esc(p)+'</p>'}).join("")+v+(ADMIN?'<p><button class="alt" data-e="'+esc(s.id)+'">'+c.edit+'</button> <button class="alt" data-d="'+esc(s.id)+'">'+c.del+'</button></p>':'')+'</section>'}).join("");
+ if(ADMIN)h+='<section><button id="addb">'+c.add+'</button><div id="form"></div></section>';
+ el.innerHTML=h;if(!ADMIN)return;
+ $("addb").onclick=function(){showForm()};
+ el.querySelectorAll("[data-e]").forEach(function(b){b.onclick=function(){showForm(custom.filter(function(s){return s.id===b.getAttribute("data-e")})[0])}});
+ el.querySelectorAll("[data-d]").forEach(function(b){b.onclick=function(){if(confirm(c.ask))DB.collection("sections").doc(b.getAttribute("data-d")).delete().catch(function(){})}});
+}
+function showForm(s){
+ var c=C[lang];s=s||{};
+ $("form").innerHTML='<div class="card frm" style="margin-top:16px"><label>'+c.tEn+'<input id="f1"></label><label>'+c.tAr+'<input id="f2" dir="rtl"></label><label>'+c.bEn+'<textarea id="f3"></textarea></label><label>'+c.bAr+'<textarea id="f4" dir="rtl"></textarea></label><label>'+c.vid+'<input id="f5" dir="ltr"></label>'+(AS?'<label>'+c.up+'<input type="file" id="f6" accept="video/*"></label>':'')+'<p><button id="fs">'+c.save+'</button> <button class="alt" id="fc">'+c.cancel+'</button> <span id="fm"></span></p></div>';
+ $("f1").value=s.title_en||"";$("f2").value=s.title_ar||"";$("f3").value=s.body_en||"";$("f4").value=s.body_ar||"";$("f5").value=s.vtype==="link"?(s.video||""):"";
+ $("fc").onclick=function(){$("form").innerHTML=""};
+ $("fs").onclick=async function(){
+  var m=$("fm"),video=s.video||"",vtype=s.vtype||"link",link=$("f5").value.trim(),file=AS&&$("f6")&&$("f6").files[0];
+  try{
+   if(file){m.textContent=c.busy;var r=await AS.upload(file);video=r.url;vtype="file"}
+   else if(link){if(!/^https:\/\//.test(link)){m.textContent="https://";return}video=link;vtype="link"}
+   else if(vtype!=="file")video="";
+   var id=s.id||"s"+Date.now();
+   await DB.collection("sections").doc(id).set({title_en:$("f1").value,title_ar:$("f2").value,body_en:$("f3").value,body_ar:$("f4").value,video:video,vtype:vtype,order:s.order||Date.now()});
+   $("form").innerHTML="";
+  }catch(e){m.textContent=(e&&e.message)||"Error"}
+ };
+}
+async function initCustom(){
+ if(!window.claude||!claude.use)return;
+ try{
+  var U=await claude.use("user");ADMIN=!!(U&&((await U.canEdit())||(await U.isOwner())));
+  AS=await claude.use("assets");DB=await claude.use("db");
+  if(DB)DB.collection("sections").onSnapshot(function(q){custom=q.docs.map(function(d){var x=d.data()||{};x.id=d.id;return x}).sort(function(a,b){return(a.order||0)-(b.order||0)});renderCustom()},function(){});
+  renderCustom();
+ }catch(e){}
+}
+render();initCustom();
+</script>
+</body>
+</html>
